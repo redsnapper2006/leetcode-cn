@@ -3,14 +3,13 @@ impl Solution {
     let mut stack: Vec<u8> = vec![];
 
     s.as_bytes().iter().for_each(|&b| {
-      if stack.len() == 0
-        || (b as i32 - stack[stack.len() - 1] as i32 + 26).abs() % 26 != 1
-          && (b as i32 - stack[stack.len() - 1] as i32 + 26).abs() % 26 != 25
+      if let Some(&prev) = stack.last()
+        && ((b as i32 - prev as i32).abs() == 1 || (b as i32 - prev as i32).abs() == 25)
       {
-        stack.push(b);
-      } else {
         stack.pop();
+        continue;
       }
+      stack.push(b);
     });
 
     String::from_utf8(stack).unwrap()
